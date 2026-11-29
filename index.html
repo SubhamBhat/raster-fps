@@ -87,6 +87,8 @@
   try {
     status.textContent = 'Downloading…';
     await qtLoad({
+      // page?arg=--profile passes "--profile" to the game, like a command line
+      arguments: new URLSearchParams(location.search).getAll('arg'),
       qt: {
         entryFunction: window['fps_game_entry'],
         containerElements: [document.getElementById('screen')],
